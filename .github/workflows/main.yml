@@ -19,6 +19,10 @@ jobs:
           echo '{"name":"framework-arduinoststm32","description":"STM32 core","version":"4.10700.0"}' > $HOME/stm32core/package.json
           sed -i "s|^platform_packages = framework-arduinoststm32@.*|platform_packages = framework-arduinoststm32@file://$HOME/stm32core|" platformio.ini
           grep -n "arduinoststm32" platformio.ini
+      - name: Fix include case (Windows code on Linux)
+        run: |
+          sed -i 's|#include <arduino.h>|#include <Arduino.h>|' Marlin/src/lcd/dwin/lcdAutoUI.cpp Marlin/src/lcd/dwin/LCD_RTS.cpp
+          grep -rn "include <.rduino.h>" Marlin/src/lcd/dwin/lcdAutoUI.cpp Marlin/src/lcd/dwin/LCD_RTS.cpp
       - run: pio run -e STM32F401RC_CREALITY
       - uses: actions/upload-artifact@v4
         with:
