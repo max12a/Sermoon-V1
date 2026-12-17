@@ -22,7 +22,7 @@ jobs:
       - name: Fix include case (Windows code on Linux)
         run: |
           sed -i 's|#include <arduino.h>|#include <Arduino.h>|; s|#include <wstring.h>|#include <WString.h>|' Marlin/src/lcd/dwin/lcdAutoUI.cpp Marlin/src/lcd/dwin/LCD_RTS.cpp
-          grep -n "include <.*[Aa]rduino.h>\|include <.*[Ww][Ss]tring.h>" Marlin/src/lcd/dwin/lcdAutoUI.cpp Marlin/src/lcd/dwin/LCD_RTS.cppp
+          grep -n "include <.*[Aa]rduino.h>\|include <.*[Ww][Ss]tring.h>" Marlin/src/lcd/dwin/lcdAutoUI.cpp Marlin/src/lcd/dwin/LCD_RTS.cpp
       - run: pio run -e STM32F401RC_CREALITY
       - uses: actions/upload-artifact@v4
         with:
