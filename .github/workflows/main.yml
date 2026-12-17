@@ -8,9 +8,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install platformio==6.1.11
-      - name: Use GitHub copy of STM32 core 1.7.0
+      - name: Use GitHub copy of STM32 core 1.9.0
         run: |
-          sed -i 's|^platform_packages = framework-arduinoststm32@.*|platform_packages = framework-arduinoststm32@https://github.com/stm32duino/Arduino_Core_STM32/archive/1.7.0.zip|' platformio.ini
+          sed -i 's|^platform_packages = framework-arduinoststm32@.*|platform_packages = framework-arduinoststm32@https://github.com/stm32duino/Arduino_Core_STM32/archive/1.9.0.zip|' platformio.ini
           grep -n "arduinoststm32" platformio.ini
       - run: pio run -e STM32F401RC_CREALITY
       - uses: actions/upload-artifact@v4
